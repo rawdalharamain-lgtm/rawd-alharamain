@@ -1,0 +1,184 @@
+<title>الخريطة - رَوض الحرمين</title>
+
+<link rel="stylesheet" href="style.css">
+<header>
+
+    <div class="logo">
+        رَوض الحرمين
+    </div>
+
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="search.html">البحث عن الرعاية</a>
+        <a href="services.html">الخدمات</a>
+        <a href="map.html">الخريطة</a>
+        <a href="contact.html">تواصل معنا</a>
+
+        <a href="rating.html">التقييم ⭐</a>
+    </nav>
+
+</header>
+
+
+<main>
+
+    <section class="page-title">
+
+        <h1>حدد موقعك</h1>
+
+        <p>
+            حددي موقعك لمعرفة خدمات الأطفال القريبة منك داخل الحرم أو خارجه.
+        </p>
+
+    </section>
+
+
+    <section class="location-section">
+
+        <div class="location-options">
+
+            <h2>مكانك بالنسبة للحرم</h2>
+
+            <div class="location-buttons">
+
+                <button type="button" id="insideHaram">
+                    داخل الحرم
+                </button>
+
+                <button type="button" id="outsideHaram">
+                    خارج الحرم
+                </button>
+
+            </div>
+
+
+            <button type="button" id="currentLocation" class="current-location">
+                📍 استخدام موقعي الحالي
+            </button>
+
+            <p id="locationMessage"></p>
+
+        </div>
+
+
+        <div class="map-box">
+
+            <div class="map-placeholder">
+
+                <div class="map-icon">
+                    📍
+                </div>
+
+                <h2>الخريطة</h2>
+
+                <p>
+                    حددي موقعك من الخريطة أو استخدمي موقعك الحالي.
+                </p>
+
+                <button type="button" id="selectLocation">
+                    تحديد الموقع من الخريطة
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="nearby-services" id="nearbyServices">
+
+        <h2>الخدمات القريبة منك</h2>
+
+        <div class="nearby-grid">
+
+            <div class="nearby-card">
+                👶
+                <h3>رعاية الأطفال</h3>
+                <p>حضانات ومقدمو رعاية الأطفال.</p>
+            </div>
+
+            
+
+            
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>رَوض الحرمين © 2026</p>
+
+</footer>
+
+
+<script>
+
+    const insideButton = document.getElementById("insideHaram");
+    const outsideButton = document.getElementById("outsideHaram");
+    const currentLocation = document.getElementById("currentLocation");
+    const locationMessage = document.getElementById("locationMessage");
+
+    insideButton.addEventListener("click", function () {
+
+        locationMessage.textContent =
+            "تم اختيار: داخل الحرم. سيتم عرض الخدمات الموجودة داخل الحرم.";
+
+    });
+
+
+    outsideButton.addEventListener("click", function () {
+
+        locationMessage.textContent =
+            "تم اختيار: خارج الحرم. سيتم عرض الخدمات الموجودة خارج الحرم.";
+
+    });
+
+
+    currentLocation.addEventListener("click", function () {
+
+        if (!navigator.geolocation) {
+
+            locationMessage.textContent =
+                "المتصفح لا يدعم تحديد الموقع.";
+
+            return;
+        }
+
+        locationMessage.textContent =
+            "جاري تحديد موقعك...";
+
+        navigator.geolocation.getCurrentPosition(
+
+            function () {
+
+                locationMessage.textContent =
+                    "تم تحديد موقعك بنجاح 📍";
+
+            },
+
+            function () {
+
+                locationMessage.textContent =
+                    "تعذر تحديد موقعك. تأكدي من السماح للموقع بالوصول إلى موقعك.";
+
+            }
+
+        );
+
+    });
+
+
+    document.getElementById("selectLocation")
+        .addEventListener("click", function () {
+
+            locationMessage.textContent =
+                "اختاري موقعك من الخريطة.";
+
+        });
+
+</script>

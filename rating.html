@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تقييم الحضانات - رَوض الحرمين</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">رَوض الحرمين</div>
+
+    <nav>
+
+        <a href="index.html">الرئيسية</a>
+
+        <a href="search.html">البحث عن الرعاية</a>
+
+        <a href="map.html">الخريطة</a>
+
+        <a href="volunteer.html">التطوع</a>
+
+        <a href="rating.html">التقييم</a>
+
+        <a href="trusted-caregiver.html">مقدم رعاية موثوق</a>
+
+        <a href="contact.html">تواصل معنا</a>
+
+    </nav>
+
+</header>
+
+<main>
+
+    <h2 style="text-align:center; margin-top:20px;">
+
+        ⭐ قيّمي تجربتك
+
+    </h2>
+
+    <p style="text-align:center; margin-top:10px;">
+
+        رأيك يساعدنا على تحسين خدمات رعاية الأطفال.
+
+    </p>
+
+    <form id="ratingForm" style="
+
+        max-width:650px;
+
+        margin:30px auto;
+
+        padding:25px;
+
+        background:white;
+
+        border-radius:16px;
+
+        box-shadow:0 4px 15px rgba(35,72,59,0.12);
+
+    ">
+
+        <label for="nursery" style="display:block; font-weight:bold; margin-bottom:8px;">
+
+            اسم الحضانة:
+
+        </label>
+
+        <input id="nursery" type="text" required
+
+            placeholder="اكتبي اسم الحضانة"
+
+            style="width:100%; padding:12px; border:1px solid #d7dfd6; border-radius:9px; font-family:inherit;">
+
+        <p style="font-weight:bold; margin-top:20px;">
+
+            تقييمك:
+
+        </p>
+
+        <div id="stars" style="text-align:center; margin:12px 0; direction:ltr;">
+
+            <button type="button" data-value="1" aria-label="نجمة واحدة">☆</button>
+
+            <button type="button" data-value="2" aria-label="نجمتان">☆</button>
+
+            <button type="button" data-value="3" aria-label="ثلاث نجوم">☆</button>
+
+            <button type="button" data-value="4" aria-label="أربع نجوم">☆</button>
+
+            <button type="button" data-value="5" aria-label="خمس نجوم">☆</button>
+
+        </div>
+
+        <label for="comment" style="display:block; font-weight:bold; margin:15px 0 8px;">
+
+            ملاحظاتك:
+
+        </label>
+
+        <textarea id="comment" rows="4"
+
+            placeholder="اكتبي رأيك وتجربتك..."
+
+            style="width:100%; padding:12px; border:1px solid #d7dfd6; border-radius:9px; font-family:inherit; resize:vertical;"></textarea>
+
+        <button type="submit" style="
+
+            width:100%;
+
+            margin-top:20px;
+
+            padding:13px;
+
+            border:none;
+
+            border-radius:9px;
+
+            background:#23483b;
+
+            color:white;
+
+            font-family:inherit;
+
+            font-size:16px;
+
+            cursor:pointer;
+
+        ">إرسال التقييم</button>
+
+        <p id="message" role="status" style="text-align:center; margin-top:15px;"></p>
+
+    </form>
+
+</main>
+
+<footer>
+
+    <p>© 2026 رَوض الحرمين</p>
+
+</footer>
+
+<script>
+
+let selectedRating = 0;
+
+const stars = document.querySelectorAll("#stars button");
+
+stars.forEach(function(star) {
+
+    star.style.fontSize = "35px";
+
+    star.style.color = "#d6a72c";
+
+    star.style.background = "none";
+
+    star.style.border = "none";
+
+    star.style.cursor = "pointer";
+
+    star.addEventListener("click", function() {
+
+        selectedRating = Number(star.dataset.value);
+
+        stars.forEach(function(item) {
+
+            item.textContent =
+
+                Number(item.dataset.value) <= selectedRating ? "★" : "☆";
+
+        });
+
+    });
+
+});
+
+document.getElementById("ratingForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("message");
+
+    if (selectedRating === 0) {
+
+        message.textContent = "اختاري عدد النجوم أولًا.";
+
+        return;
+
+    }
+
+    message.textContent = "شكرًا لك! تم تسجيل التقييم في هذه الصفحة.";
+
+});
+
+</script>
+
+</body>
+
+</html>
