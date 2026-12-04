@@ -237,7 +237,7 @@
 const email = document.getElementById("email").value.trim();
 
 try {
-    const response = await fetch("/register", {
+   const response = await fetch("https://rawd-backend.onrender.com/register", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

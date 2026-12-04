@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>الرئيسية | رُوض الحرمين</title>
+<link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+       body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f4ea;
+    color: #214638;
+}
+
+    
+
+        .main-header {
+            background: #214638;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 12px 4%;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            color: rgb(241, 235, 241);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .main-header nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .main-header nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .main-header nav a:hover {
+            color: #e6d6a9;
+        }
+
+        .main-header nav .login-btn {
+            background: rgb(235, 229, 234);
+            color: #214638;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 35px 25px 50px;
+        }
+
+       
+
+        .welcome-section {
+            padding: 35px 0 40px;
+            text-align: center;
+        }
+
+        .welcome-section h1 {
+            font-size: 36px;
+            margin: 0 0 12px;
+            line-height: 1.6;
+        }
+
+        .welcome-section p {
+            font-size: 16px;
+            color: #68766e;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+       
+
+        .info-section {
+            padding: 22px 0;
+            border-top: 1px solid #ded9ca;
+        }
+
+        .info-container {
+            display: grid;
+            grid-template-columns: 240px minmax(0, 1fr);
+            align-items: center;
+            gap: 35px;
+        }
+
+        .info-container h2 {
+            font-size: 21px;
+            margin: 0;
+        }
+
+        .info-container p {
+            margin: 0;
+            font-size: 15px;
+            line-height: 2;
+            color: #52645b;
+        }
+
+        /* الفئة المستهدفة */
+
+        .audience-section {
+            padding: 35px 0;
+            border-top: 1px solid #ded9ca;
+        }
+
+        .audience-section h2 {
+            font-size: 23px;
+            margin: 0 0 25px;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .audience-card {
+            border-left: 1px solid #d8d4c8;
+            padding: 15px;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .audience-card:last-child {
+            border-left: none;
+        }
+
+        
+
+        .bottom-sections {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 50px;
+            align-items: start;
+        }
+
+        .goals-section,
+        .why-section {
+            padding: 25px 0;
+        }
+
+        .goals-section h2,
+        .why-section h2 {
+            font-size: 22px;
+            margin: 0 0 18px;
+        }
+
+        .goals-list,
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px 25px;
+        }
+
+        .goal-item,
+        .why-card {
+            border-bottom: 1px solid #ded9ca;
+            padding: 12px 5px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* التذييل */
+
+        .home-footer {
+            background: #214638;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        .home-footer p {
+            margin: 0;
+        }
+
+        /* تنسيق الجوال */
+
+        @media (max-width: 768px) {
+
+            .main-header {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .main-header nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .welcome-section h1 {
+                font-size: 27px;
+            }
+
+            .info-container {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .audience-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .bottom-sections {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .goals-list,
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+.main-header {
+    background-color: #23483b;
+    padding: 20px 8%;
+}
+
+.main-header nav a {
+    font-family: Arial, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: normal !important;
+}
+    </style>
+</head>
+
+<body>
+
+
+    <header class="main-header">
+
+        <div class="brand">
+            <img src="logo.jpg" alt="شعار رُوض الحرمين">
+            <span>رُوض الحرمين</span>
+        </div>
+
+     <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="search (1).html">البحث عن الحضانات</a>
+    <a href="hotels.html">الفنادق</a>
+    <a href="volunteer (1).html">التطوع</a>
+    <a href="services (1).html">الخدمات</a>
+    <a href="map (1).html">الخريطة</a>
+    <a href="contact (1).html">تواصل معنا</a>
+    <a href="rating.html">⭐ التقييم</a>
+    <a href="login.html" class="login-btn">👤 تسجيل الدخول</a>
+</nav>
+
+    </header>
+
+    <main>
+
+        <section class="welcome-section">
+
+            <h1>رعاية طفلكم.. وطمأنينة قلوبكم 💚</h1>
+
+            <p>
+                منصة تساعد الأمهات على الوصول إلى أماكن رعاية الأطفال
+                والخدمات المناسبة لهم في رحاب الحرمين الشريفين.
+            </p>
+
+        </section>
+
+       
+
+        <section class="info-section">
+
+            <div class="info-container">
+
+                <h2>💡 فكرة المشروع</h2>
+
+                <p>
+                    رُوض الحرمين هو موقع إلكتروني يساعد الأمهات والأسر
+                    على الوصول إلى المعلومات المتعلقة بخدمات الأطفال
+                    بالقرب من الحرمين الشريفين، مثل الحضانات وغرف
+                    الرضاعة وأماكن تغيير الحفاضات والخدمات المناسبة للأطفال.
+                </p>
+
+            </div>
+
+        </section>
+
+     
+
+        <section class="info-section">
+
+            <div class="info-container">
+
+                <h2>🎯 المشكلة التي يحلها المشروع</h2>
+
+                <p>
+                    تواجه بعض الأسر صعوبة في معرفة أماكن خدمات
+                    رعاية الأطفال أثناء أداء مناسك الحج أو العمرة؛
+                    لذلك يساهم رُوض الحرمين في جمع المعلومات
+                    وتنظيمها لتسهيل الوصول إلى الخدمات المناسبة.
+                </p>
+
+            </div>
+
+        </section>
+ 
+
+        <section class="audience-section">
+
+            <h2>👨‍👩‍👧 الفئة المستهدفة</h2>
+
+            <div class="audience-grid">
+
+                <div class="audience-card">
+                    👩 الأمهات المصاحبات لأطفالهن أثناء الحج والعمرة
+                </div>
+
+                <div class="audience-card">
+                    👨‍👩‍👧 الأسر والعائلات الزائرة للحرمين الشريفين
+                </div>
+
+                <div class="audience-card">
+                    🧸 الأطفال المرافقون لذويهم
+                </div>
+
+                <div class="audience-card">
+                    🤝 مقدمو خدمات رعاية الأطفال والمتطوعون
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="bottom-sections">
+
+
+            <section class="goals-section">
+
+                <h2>🌱 أهداف المشروع</h2>
+
+                <div class="goals-list">
+
+                    <div class="goal-item">
+                        🌿 تسهيل الوصول إلى خدمات الأطفال
+                    </div>
+
+                    <div class="goal-item">
+                        📋 توفير معلومات واضحة ومنظمة للأسر
+                    </div>
+
+                    <div class="goal-item">
+                        📍 المساعدة في العثور على الخدمات القريبة
+                    </div>
+
+                    <div class="goal-item">
+                        💚 دعم تجربة أكثر راحة وأمانًا للعائلات
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="why-section">
+
+                <h2>لماذا رُوض الحرمين؟</h2>
+
+                <div class="why-grid">
+
+                    <div class="why-card">
+                        🔎 سهولة البحث عن الرعاية المناسبة
+                    </div>
+
+                    <div class="why-card">
+                        📍 استعراض مواقع الحضانات على الخريطة
+                    </div>
+
+                    <div class="why-card">
+                        🧸 خيارات متنوعة لرعاية الأطفال
+                    </div>
+
+                    <div class="why-card">
+                        💚 راحة وطمأنينة لضيوف الرحمن
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+  
+
+    <footer class="home-footer">
+        <p>© 2026 رُوض الحرمين | رعاية واهتمام بأطفالكم 💚</p>
+    </footer>
+
+</body>
+</html>
