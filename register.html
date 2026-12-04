@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب | رُوض الحرمين</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f4ea;
+            color: #23483b;
+        }
+
+        header {
+            background: #23483b;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        header img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        header h2 {
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .register-container {
+            min-height: calc(100vh - 160px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 15px;
+        }
+
+        .register-box {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .register-box h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .register-box p {
+            color: #6b756e;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d7ddd8;
+            border-radius: 10px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #23483b;
+        }
+
+        .register-button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #23483b;
+            color: white;
+            border: none;
+            margin-top: 10px;
+        }
+
+        .register-button:hover {
+            background: #32644f;
+        }
+
+        .login-link {
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        .login-link a {
+            color: #23483b;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #23483b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="logo.jpg" alt="شعار رُوض الحرمين">
+        <h2>رُوض الحرمين</h2>
+    </header>
+
+    <main class="register-container">
+
+        <div class="register-box">
+
+            <h1>إنشاء حساب جديد </h1>
+
+            <p>
+                انضمي إلى رُوض الحرمين واستفيدي من خدماتنا
+                بكل سهولة وطمأنينة.
+            </p>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="fullName">الاسم الكامل</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="أدخلي اسمك الكامل"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="أدخلي بريدك الإلكتروني"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="أدخلي كلمة المرور"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">تأكيد كلمة المرور</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="أعيدي إدخال كلمة المرور"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="register-button">
+                    إنشاء الحساب
+                </button>
+
+            </form>
+
+            <div class="login-link">
+                لديك حساب بالفعل؟
+                <a href="login.html">تسجيل الدخول</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 رُوض الحرمين | رعاية واهتمام بأطفالكم 💚
+    </footer>
+
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", async function(event) { 
+            event.preventDefault();
+
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                alert("كلمتا المرور غير متطابقتين.");
+                return;
+            }
+
+            const fullName = document.getElementById("fullName").value.trim();
+const email = document.getElementById("email").value.trim();
+
+try {
+    const response = await fetch("/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            full_name: fullName,
+            email: email,
+            password: password
+        })
+    });
+
+    const result = await response.json();
+
+    if (response.ok) {
+        alert("تم إنشاء الحساب بنجاح ✅");
+        window.location.href = "login.html";
+    } else {
+        alert(result.detail || "تعذر إنشاء الحساب");
+    }
+
+} catch (error) {
+    alert("تعذر الاتصال بالخادم");
+}
+       });
+    </script>
+
+</body>
+</html>

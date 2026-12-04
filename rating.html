@@ -20,23 +20,17 @@
 
     <div class="logo">رَوض الحرمين</div>
 
-    <nav>
-
-        <a href="index.html">الرئيسية</a>
-
-        <a href="search.html">البحث عن الرعاية</a>
-
-        <a href="map.html">الخريطة</a>
-
-        <a href="volunteer.html">التطوع</a>
-
-        <a href="rating.html">التقييم</a>
-
-        <a href="trusted-caregiver.html">مقدم رعاية موثوق</a>
-
-        <a href="contact.html">تواصل معنا</a>
-
-    </nav>
+<nav>
+    <a href="index (1).html">الرئيسية</a>
+    <a href="search (1).html">البحث عن الحضانات</a>
+     <a href="hotels.html">الفنادق</a>
+    <a href="volunteer (1).html">التطوع</a>
+    <a href="services (1).html">الخدمات</a>
+    <a href="map (1).html">الخريطة</a>
+    <a href="contact (1).html">تواصل معنا</a>
+    <a href="rating.html">⭐ التقييم</a>
+    <a href="login.html" class="login-btn">👤 تسجيل الدخول</a>
+</nav>
 
 </header>
 
@@ -184,22 +178,53 @@ stars.forEach(function(star) {
 
 });
 
-document.getElementById("ratingForm").addEventListener("submit", function(event) {
-
+document.getElementById("ratingForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const message = document.getElementById("message");
+    const nurseryName = document.getElementById("nursery").value.trim();
+    const comments = document.getElementById("comment").value.trim();
 
-    if (selectedRating === 0) {
-
-        message.textContent = "اختاري عدد النجوم أولًا.";
-
+    if (!nurseryName || selectedRating === 0) {
+        message.textContent = "اكتبي اسم الحضانة واختاري عدد النجوم.";
         return;
-
     }
 
-    message.textContent = "شكرًا لك! تم تسجيل التقييم في هذه الصفحة.";
+    message.textContent = "جاري إرسال التقييم...";
 
+    try {
+        const response = await fetch(
+            "https://oracleapex.com/ords/rawdxx/rawd-ratings/submit/",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    nursery_name: nurseryName,
+                    rating_value: selectedRating,
+                    comments: comments
+                })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("فشل إرسال التقييم");
+        }
+
+        message.textContent = "✅ شكرًا لك! تم حفظ تقييمك في قاعدة البيانات.";
+
+        document.getElementById("ratingForm").reset();
+        selectedRating = 0;
+
+        stars.forEach(function(star) {
+            star.textContent = "☆";
+        });
+
+    } catch (error) {
+        console.error(error);
+        message.textContent = "❌ تعذر إرسال التقييم. حاولي مرة أخرى.";
+    }
 });
 
 </script>

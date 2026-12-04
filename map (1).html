@@ -1,21 +1,26 @@
 <title>الخريطة - رَوض الحرمين</title>
 
 <link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <header>
 
     <div class="logo">
         رَوض الحرمين
     </div>
 
-    <nav>
-        <a href="index.html">الرئيسية</a>
-        <a href="search.html">البحث عن الرعاية</a>
-        <a href="services.html">الخدمات</a>
-        <a href="map.html">الخريطة</a>
-        <a href="contact.html">تواصل معنا</a>
-
-        <a href="rating.html">التقييم ⭐</a>
-    </nav>
+<nav>
+    <a href="index (1).html">الرئيسية</a>
+    <a href="search (1).html">البحث عن الحضانات</a>
+     <a href="hotels.html">الفنادق</a>
+    <a href="volunteer (1).html">التطوع</a>
+    <a href="services (1).html">الخدمات</a>
+    <a href="map (1).html">الخريطة</a>
+    <a href="contact (1).html">تواصل معنا</a>
+    <a href="rating.html">⭐ التقييم</a>
+    <a href="login.html" class="login-btn">👤 تسجيل الدخول</a>
+</nav>
 
 </header>
 
@@ -39,17 +44,7 @@
 
             <h2>مكانك بالنسبة للحرم</h2>
 
-            <div class="location-buttons">
-
-                <button type="button" id="insideHaram">
-                    داخل الحرم
-                </button>
-
-                <button type="button" id="outsideHaram">
-                    خارج الحرم
-                </button>
-
-            </div>
+      
 
 
             <button type="button" id="currentLocation" class="current-location">
@@ -63,24 +58,19 @@
 
         <div class="map-box">
 
-            <div class="map-placeholder">
+           <div class="map-placeholder">
 
-                <div class="map-icon">
-                    📍
-                </div>
+    <h2>📍 حددي موقعك من الخريطة</h2>
 
-                <h2>الخريطة</h2>
+    <p>اضغطي على الخريطة لتحديد موقعك، أو استخدمي موقعك الحالي.</p>
 
-                <p>
-                    حددي موقعك من الخريطة أو استخدمي موقعك الحالي.
-                </p>
+    <div id="map" style="height: 300px; width: 100%; border-radius: 15px; margin: 15px 0;"></div>
 
-                <button type="button" id="selectLocation">
-                    تحديد الموقع من الخريطة
-                </button>
+    <button type="button" id="selectLocation">
+        تحديد الموقع من الخريطة
+    </button>
 
-            </div>
-
+</div>
         </div>
 
     </section>
@@ -117,68 +107,225 @@
 
 
 <script>
-
-    const insideButton = document.getElementById("insideHaram");
-    const outsideButton = document.getElementById("outsideHaram");
     const currentLocation = document.getElementById("currentLocation");
     const locationMessage = document.getElementById("locationMessage");
-
-    insideButton.addEventListener("click", function () {
-
-        locationMessage.textContent =
-            "تم اختيار: داخل الحرم. سيتم عرض الخدمات الموجودة داخل الحرم.";
-
-    });
-
-
-    outsideButton.addEventListener("click", function () {
-
-        locationMessage.textContent =
-            "تم اختيار: خارج الحرم. سيتم عرض الخدمات الموجودة خارج الحرم.";
-
-    });
-
 
     currentLocation.addEventListener("click", function () {
 
         if (!navigator.geolocation) {
-
             locationMessage.textContent =
                 "المتصفح لا يدعم تحديد الموقع.";
-
             return;
         }
 
-        locationMessage.textContent =
-            "جاري تحديد موقعك...";
+        if (!window.isSecureContext) {
+            locationMessage.textContent =
+                "افتحي الموقع باستخدام localhost أو HTTPS لتفعيل تحديد الموقع.";
+            return;
+        }
+
+        locationMessage.textContent = "جاري تحديد موقعك...";
 
         navigator.geolocation.getCurrentPosition(
+            function (position) {
 
-            function () {
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
+
+                map.setView([lat, lng], 17);
+
+                if (window.currentLocationMarker) {
+                    map.removeLayer(window.currentLocationMarker);
+                }
+
+                window.currentLocationMarker = L.marker([lat, lng])
+                    .addTo(map)
+                    .bindPopup("📍 موقعك الحالي")
+                    .openPopup();
 
                 locationMessage.textContent =
                     "تم تحديد موقعك بنجاح 📍";
-
             },
 
-            function () {
-
+            function (error) {
                 locationMessage.textContent =
-                    "تعذر تحديد موقعك. تأكدي من السماح للموقع بالوصول إلى موقعك.";
+                    "تعذر تحديد موقعك: " + error.message;
+            },
 
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0
             }
-
         );
 
     });
-
 
     document.getElementById("selectLocation")
         .addEventListener("click", function () {
 
             locationMessage.textContent =
-                "اختاري موقعك من الخريطة.";
+                "اضغطي على المكان المطلوب داخل الخريطة.";
+
+        });
+</script>
+<script>
+    // إنشاء خريطة مكة المكرمة
+    const map = L.map("map").setView([21.4225, 39.8262], 13);
+
+    // عرض الخريطة
+    L.tileLayer("https://a.tile.openstreetmap.de/{z}/{x}/{y}.png", {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19
+    }).addTo(map);
+
+// جلب مواقع الحضانات من Oracle
+const API_URL = "https://oracleapex.com/ords/rawdxx/nurseries/";
+
+async function loadNurseryLocations() {
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("تعذر الاتصال بقاعدة البيانات");
+        }
+
+        const data = await response.json();
+let markerCount = 0;
+       data.items.forEach(function(nursery) { 
+
+            // التأكد من وجود إحداثيات للحضانة
+            if (nursery.latitude == null || nursery.longitude == null) {
+                return;
+            }
+
+            const lat = Number(nursery.latitude);
+            const lng = Number(nursery.longitude);
+
+            if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+                return;
+            }
+
+            
+          const marker = L.marker([lat, lng])
+    .addTo(map)
+    .bindPopup(
+        "🧸 " + nursery.nursery_name +
+        "<br>📍 " + nursery.location_type
+    );
+markerCount++;
+if (Number(nursery.nursery_id) === selectedNurseryId) {
+    map.setView([lat, lng], 17);
+    marker.openPopup();
+}
+        });
+       
+
+    } catch (error) {
+        console.error("خطأ في تحميل مواقع الحضانات:", error);
+    }
+}
+
+const params = new URLSearchParams(window.location.search);
+const selectedNurseryId = Number(params.get("id"));
+loadNurseryLocations();
+
+const hotelIcon = L.divIcon({
+    html: '<div style="background:#d62828;color:white;border:3px solid white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 6px #777;">🏨</div>',
+    className: "",
+    iconSize: [38, 38],
+    iconAnchor: [19, 19]
+});
+async function loadHotelLocations() {
+
+    try {
+        const response = await fetch(
+            "https://oracleapex.com/ords/rawdxx/hotels/"
+        );
+
+        if (!response.ok) {
+            throw new Error("تعذر تحميل الفنادق");
+        }
+
+        const data = await response.json();
+
+        const hotels = data.items || [];
+
+        
+        const params = new URLSearchParams(window.location.search);
+        const selectedHotelId = Number(params.get("hotel"));
+
+        hotels.forEach(function(hotel) {
+
+            const lat = Number(hotel.latitude);
+            const lng = Number(hotel.longitude);
+
+            if (
+                hotel.latitude == null ||
+                hotel.longitude == null ||
+                !Number.isFinite(lat) ||
+                !Number.isFinite(lng)
+            ) {
+                return;
+            }
+
+        
+            const marker = L.marker([lat, lng], {
+                icon: hotelIcon
+            }).addTo(map);
+
+            
+            const popup = document.createElement("div");
+
+            const name = document.createElement("strong");
+            name.textContent = "🏨 " + hotel.hotel_name;
+
+            const phone = document.createElement("p");
+            phone.textContent = "📞 " + (hotel.phone || "غير متوفر");
+
+            popup.append(name, phone);
+
+            marker.bindPopup(popup);
+
+           
+            if (Number(hotel.hotel_id) === selectedHotelId) {
+                map.setView([lat, lng], 17);
+                marker.openPopup();
+            }
 
         });
 
+    } catch (error) {
+        console.error("خطأ في تحميل مواقع الفنادق:", error);
+    }
+}
+
+
+loadHotelLocations();
+
+
+    
+let selectedMarker = null;
+
+map.on("click", function(e) {
+
+    const lat = e.latlng.lat;
+    const lng = e.latlng.lng;
+
+   
+    if (selectedMarker !== null) {
+        map.removeLayer(selectedMarker);
+    }
+
+    
+    selectedMarker = L.marker([lat, lng])
+        .addTo(map)
+        .bindPopup("📍 موقعك المحدد")
+        .openPopup();
+
+    // إظهار رسالة للمستخدم
+    document.getElementById("locationMessage").textContent =
+        "تم تحديد موقعك من الخريطة بنجاح 📍";
+
+});
 </script>

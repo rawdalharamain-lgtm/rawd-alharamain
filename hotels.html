@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>الفنادق وخدمات الأطفال - رَوض الحرمين</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .hotels-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .hotel-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hotel-image {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            background: #e9eee9;
+        }
+
+        .hotel-content {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .hotel-content h2 {
+            color: #245b40;
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .hotel-info {
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+            color: #444;
+        }
+
+        .hotel-rating {
+            color: #b8860b;
+            font-size: 13px;
+        }
+
+        .hotel-status {
+            background: #edf5ef;
+            color: #245b40;
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 12px;
+        }
+
+        .details-button {
+            display: block;
+            background: #245b40;
+            color: white;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        .details-button:hover {
+            background: #17442f;
+        }
+
+        .hotel-details {
+            display: none;
+            margin-top: 12px;
+            border-top: 1px solid #ddd;
+            padding-top: 12px;
+            font-size: 13px;
+            line-height: 2;
+            color: #444;
+        }
+
+        .hotel-details.open {
+            display: block;
+        }
+
+        .hotel-details a {
+            color: #245b40;
+            font-weight: bold;
+        }
+
+        .hotel-note {
+            max-width: 1050px;
+            margin: 10px auto 30px;
+            padding: 14px;
+            background: #fff8e7;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .hotels-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hotels-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">رَوض الحرمين</div>
+
+    <nav>
+        <a href="index (1).html">الرئيسية</a>
+        <a href="search (1).html">البحث عن الحضانات</a>
+        <a href="hotels.html">الفنادق</a>
+        <a href="volunteer (1).html">التطوع</a>
+        <a href="services (1).html">الخدمات</a>
+        <a href="map (1).html">الخريطة</a>
+        <a href="contact (1).html">تواصل معنا</a>
+        <a href="rating.html">⭐ التقييم</a>
+        <a href="login.html" class="login-btn">👤 تسجيل الدخول</a>
+    </nav>
+</header>
+
+<main>
+
+    <h1 class="page-title">🏨  فنادق بها مراكز ضيافة للاطفال</h1>
+
+    <p class="page-description">
+        تعرّفي على فنادق مكة المكرمة القريبة من المسجد الحرام،
+        واستكشفي معلومات الخدمات العائلية ورعاية الأطفال.
+    </p>
+
+    <section class="hotels-container" id="hotelsContainer"></section>
+
+    <div class="hotel-note">
+        📌 تنبيه: توفر الحضانة أو نادي الأطفال، وشروط استقبال الأطفال
+        والرسوم، معلومات تحتاج إلى التأكد مباشرة من إدارة الفندق
+        قبل الاعتماد عليها أو إجراء الحجز.
+    </div>
+
+</main>
+
+<footer>
+    <p>© رَوض الحرمين - لخدمة الأسرة والطفل</p>
+</footer>
+
+<script>
+
+// رابط الفنادق في Oracle
+const HOTELS_API = "https://oracleapex.com/ords/rawdxx/hotels/";
+
+// تحميل الفنادق من قاعدة البيانات
+async function loadHotels() {
+    try {
+        const response = await fetch(HOTELS_API);
+
+        if (!response.ok) {
+            throw new Error("تعذر الاتصال بقاعدة البيانات");
+        }
+
+        const data = await response.json();
+        const hotels = data.items || [];
+
+        container.innerHTML = "";
+
+        hotels.sort((a, b) => a.hotel_id - b.hotel_id);
+
+        hotels.forEach((hotel, index) => {
+            container.appendChild(createHotelCard(hotel, index));
+        });
+
+    } catch (error) {
+        console.error("خطأ في تحميل الفنادق:", error);
+        container.textContent = "❌ تعذر تحميل الفنادق، يرجى المحاولة لاحقًا.";
+    }
+}
+
+const container = document.getElementById("hotelsContainer");
+
+function createHotelCard(hotel, index) {
+
+    const card = document.createElement("div");
+    card.className = "hotel-card";
+
+    const image = document.createElement("img");
+    image.className = "hotel-image";
+   image.alt = "صورة " + hotel.hotel_name;
+
+   
+const hotelImages = {
+    1: "fairmont.jpg",
+    21: "دار التوحيد إنتركونتيننتال.jpg",
+    2: "العنوان جبل عمر مكة.jpg",
+    3: "ولمان زمزم مكة.jpg",
+    22: "فندق سويسوتيل مكة.png"
+};
+
+
+image.src = hotelImages[hotel.hotel_id] || "";
+    const content = document.createElement("div");
+    content.className = "hotel-content";
+
+    const title = document.createElement("h2");
+    title.textContent = hotel.hotel_name;
+
+    const location = document.createElement("p");
+    location.className = "hotel-info";
+    location.textContent = "📍 " + hotel.location_name;
+
+    const phone = document.createElement("p");
+    phone.className = "hotel-info";
+
+    const phoneLink = document.createElement("a");
+    phoneLink.href = "tel:" + hotel.phone;
+    phoneLink.textContent = "📞 " + hotel.phone;
+    phoneLink.style.color = "#245b40";
+
+    phone.appendChild(phoneLink);
+
+    const rating = document.createElement("p");
+    rating.className = "hotel-rating";
+   rating.textContent = "⭐ " + (hotel.rating ?? "التقييم غير متوفر حاليًا");
+
+   
+
+    const button = document.createElement("button");
+    button.className = "details-button";
+    button.textContent = "عرض التفاصيل";
+    button.type = "button";
+    const mapButton = document.createElement("a");
+mapButton.className = "details-button";
+mapButton.textContent = "📍 الموقع";
+mapButton.href = "map (1).html?hotel=" + hotel.hotel_id;
+mapButton.target = "_blank";
+mapButton.rel = "noopener noreferrer";
+
+
+    const details = document.createElement("div");
+    details.className = "hotel-details";
+    details.id = "hotel-details-" + index;
+
+    const description = document.createElement("p");
+    description.textContent = "🏨 " + hotel.description;
+
+    const childcare = document.createElement("p");
+    childcare.textContent = "👶 خدمات الأطفال: " + hotel.childcare_available;
+
+    const outside = document.createElement("p");
+    outside.textContent = "👨‍👩‍👧 استقبال أطفال غير النزلاء: " + hotel.outside_children_policy;
+
+    const fees = document.createElement("p");
+    fees.textContent = "💰 الرسوم: " + hotel.fees_info;
+
+    details.append(description, childcare, outside, fees);
+
+    if (hotel.map) {
+        const mapLink = document.createElement("a");
+        mapLink.href = hotel.map;
+        mapLink.target = "_blank";
+        mapLink.rel = "noopener noreferrer";
+        mapLink.textContent = "📍 عرض الموقع على الخريطة";
+        details.appendChild(mapLink);
+    }
+
+    button.addEventListener("click", function() {
+        const isOpen = details.classList.toggle("open");
+        button.textContent = isOpen ? "إخفاء التفاصيل" : "عرض التفاصيل";
+    });
+
+  const buttonsContainer = document.createElement("div");
+buttonsContainer.style.display = "flex";
+buttonsContainer.style.gap = "10px";
+buttonsContainer.style.marginTop = "auto";
+
+button.style.flex = "1";
+button.style.marginTop = "0";
+
+mapButton.style.flex = "1";
+mapButton.style.marginTop = "0";
+
+buttonsContainer.append(button, mapButton);
+
+content.append(
+    title,
+    location,
+    phone,
+    rating,
+    status,
+    buttonsContainer,
+    details
+);
+
+    card.append(image, content);
+
+    return card;
+}
+
+loadHotels();
+
+</script>
+
+</body>
+</html>

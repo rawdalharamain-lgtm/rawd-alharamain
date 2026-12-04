@@ -1,199 +1,320 @@
 <!DOCTYPE html>
-
 <html lang="ar" dir="rtl">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>البحث عن الحضانات - روض الحرمين</title>
+    <title>البحث عن الحضانات - رَوض الحرمين</title>
 
     <link rel="stylesheet" href="style.css">
 
+    <style>
+    
+
+/* جعل قسم النتائج بعرض الصفحة */
+main.search-page {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1150px !important;
+    margin: 50px auto !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+}
+
+main.search-page #places {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1150px !important;
+    margin: 40px auto !important;
+    padding: 0 15px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+}
+
+.search-page #places .search-results {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    width: 100% !important;
+    max-width: 1100px !important;
+    margin: 25px auto !important;
+    padding: 0 !important;
+}
+
+.search-page #places .result-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 230px !important;
+    padding: 15px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    background: white !important;
+    border-radius: 16px !important;
+    text-align: center !important;
+}
+
+.search-page #places .result-card h3 {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+}
+
+.search-page #places .result-card p {
+    font-size: 12px !important;
+    margin: 0 !important;
+}
+
+.search-page #places .result-button {
+    margin-top: auto !important;
+    flex-shrink: 0 !important;
+}
+
+@media (max-width: 900px) {
+    .search-page #places .search-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 500px) {
+    .search-page #places .search-results {
+        grid-template-columns: 1fr !important;
+    }
+}
+    </style>
 </head>
 
 <body>
 
 <header>
+    <div class="logo">رَوض الحرمين</div>
 
-    <h1>رَوض الحرمين</h1>
-
-    <nav>
-
-        <a href="index.html">الرئيسية</a>
-
-        <a href="search%20(1).html">البحث عن الحضانات</a>
-
-        <a href="about.html">من نحن</a>
-
-        <a href="contact.html">تواصل معنا</a>
-        <a href="rating.html">التقييم ⭐</a>
-
-    </nav>
-
+<nav>
+    <a href="index (1).html">الرئيسية</a>
+    <a href="search (1).html">البحث عن الحضانات</a>
+     <a href="hotels.html">الفنادق</a>
+    <a href="volunteer (1).html">التطوع</a>
+    <a href="services (1).html">الخدمات</a>
+    <a href="map (1).html">الخريطة</a>
+    <a href="contact (1).html">تواصل معنا</a>
+    <a href="rating.html">⭐ التقييم</a>
+    <a href="login.html" class="login-btn">👤 تسجيل الدخول</a>
+</nav>
 </header>
 
-<main>
+<main class="search-page">
 
-    <h2>البحث عن الحضانات</h2>
+    <h1>البحث عن الحضانات</h1>
 
-    <p>ابحثي عن خدمة رعاية مناسبة لطفلك أثناء الحج أو العمرة.</p>
+    <p class="search-description">
+        ابحثي عن خدمة رعاية مناسبة لطفلك أثناء الحج أو العمرة.
+    </p>
 
-   <form id="searchForm">
+    <form id="searchForm" class="search-box">
 
-    <label for="location">الموقع:</label>
+        <label for="location">📍 الموقع:</label>
+        <select id="location">
+            <option value="">جميع المواقع</option>
+            <option value="داخل الحرم">داخل الحرم</option>
+            <option value="خارج الحرم">خارج الحرم</option>
+        </select>
 
-    <select id="location">
+        <label for="age">👶 عمر الطفل:</label>
+        <select id="age">
+            <option value="">جميع الأعمار</option>
+            <option value="1">سنة واحدة</option>
+            <option value="2">سنتان</option>
+            <option value="3">3 سنوات</option>
+            <option value="4">4 سنوات</option>
+            <option value="5">5 سنوات</option>
+            <option value="6">6 سنوات</option>
+            <option value="7">7 سنوات</option>
+            <option value="8">8 سنوات</option>
+            <option value="9">9 سنوات</option>
+            <option value="10">10 سنوات</option>
+        </select>
 
-        <option value="">جميع المواقع</option>
+        <label for="service">🧸 نوع الخدمة:</label>
+     <select id="service">
+    <option value="">جميع الخدمات</option>
+    <option value="حضانة">حضانة</option>
+    <option value="فندقي">فندقي</option>
+</select>
 
-        <option value="داخل الحرم">داخل الحرم</option>
+        <label for="type">🏫 نوع الجهة:</label>
+        <select id="type">
+            <option value="">جميع الجهات</option>
+            <option value="حكومي">حكومية</option>
+            <option value="أهلي">أهلية</option>
+            <option value="فندقي">فندقية</option>
+        </select>
 
-        <option value="خارج الحرم">خارج الحرم</option>
+        <button type="submit" class="search-button">
+            🔎 بحث
+        </button>
 
-    </select>
-
-    <label for="age">عمر الطفل:</label>
-
-    <select id="age">
-
-        <option value="">جميع الأعمار</option>
-
-        <option value="1">سنة واحدة</option>
-
-        <option value="2">سنتان</option>
-
-        <option value="3">3 سنوات</option>
-
-        <option value="4">4 سنوات</option>
-
-        <option value="5">5 سنوات</option>
-
-        <option value="6">6 سنوات</option>
-
-        <option value="7">7 سنوات</option>
-
-        <option value="8">8 سنوات</option>
-
-        <option value="9">9 سنوات</option>
-
-        <option value="10">10 سنوات</option>
-
-        <option value="11">11 سنة</option>
-
-        <option value="12">12 سنة</option>
-
-    </select>
-
-    <label for="service">نوع الخدمة:</label>
-
-    <select id="service">
-
-        <option value="">جميع الخدمات</option>
-
-        <option value="مجانية">رعاية مجانية</option>
-
-        <option value="مدفوعة">رعاية مدفوعة</option>
-
-    </select>
-
-    <button type="submit">بحث</button>
-
-</form>
-
-
+    </form>
 
     <section id="places">
-
-        <h2>الحضانات المتاحة</h2>
-
-        <p>اختاري خيارات البحث للعثور على الحضانة المناسبة.</p>
-
+        <h2 class="results-title">الحضانات المتاحة</h2>
+        <p>اختاري خيارات البحث ثم اضغطي على «بحث» لعرض النتائج.</p>
     </section>
 
 </main>
 
 <footer>
-
     <p>رَوض الحرمين - رعاية واهتمام بأطفالكم</p>
-
 </footer>
 
 <script>
-document.getElementById("searchForm").addEventListener("submit", async function(event) {
+let nurseries = [];
+
+const API_URL = "https://oracleapex.com/ords/rawdxx/nurseries/";
+
+async function loadNurseries() {
+    const places = document.getElementById("places");
+
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("تعذر تحميل البيانات");
+        }
+
+        const data = await response.json();
+
+        nurseries = data.items.map(nursery => ({
+            id: nursery.nursery_id,
+            name: nursery.nursery_name,
+            location: nursery.location_type,
+            place: nursery.location_name,
+            type: nursery.provider_type,
+            service: nursery.care_type,
+            ageKnown: false,
+            minAge: 0,
+            maxAge: 100
+        }));
+
+        // عرض جميع الحضانات بعد تحميل البيانات
+        document.getElementById("searchForm").dispatchEvent(
+            new Event("submit", { cancelable: true })
+        );
+
+    } catch (error) {
+        console.error(error);
+        places.innerHTML = "<p>حدث خطأ أثناء تحميل بيانات الحضانات.</p>";
+    }
+}
+
+document.getElementById("searchForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const location = document.getElementById("location").value;
-    const age = document.getElementById("age").value;
-    const service = document.getElementById("service").value;
+    const selectedLocation = document.getElementById("location").value;
+    const selectedAge = document.getElementById("age").value;
+    const selectedService = document.getElementById("service").value;
+    const selectedType = document.getElementById("type").value;
 
     const places = document.getElementById("places");
 
-    places.innerHTML = "<h2>الحضانات المتاحة</h2><p>جاري البحث...</p>";
+    const results = nurseries.filter(nursery => {
 
-    try {
-        const params = new URLSearchParams({
-            location: location,
-            age: age,
-            care_type: service
-        });
+        const matchLocation =
+            !selectedLocation || nursery.location === selectedLocation;
 
-        const response = await fetch(
-            "/places/filter-results?" + params.toString()
-        );
+        const matchService =
+            !selectedService || nursery.service === selectedService;
 
-        if (!response.ok) {
-            throw new Error("تعذر تحميل النتائج");
+        const hotelNurseryIds = [2, 3, 4, 5];
+
+const matchType =
+    !selectedType ||
+    nursery.type === selectedType ||
+    (selectedType === "فندقي" &&
+     hotelNurseryIds.includes(Number(nursery.id)));
+
+        let matchAge = true;
+
+        if (selectedAge && nursery.ageKnown) {
+            const age = Number(selectedAge);
+
+            matchAge =
+                age >= nursery.minAge &&
+                age <= nursery.maxAge;
         }
 
-        const results = await response.json();
+        return matchLocation && matchService && matchType && matchAge;
+    });
 
-        places.innerHTML = "<h2>الحضانات المتاحة</h2>";
+    places.innerHTML = "";
 
-        if (results.length === 0) {
-            places.innerHTML += "<p>لا توجد حضانات مطابقة لاختياراتك.</p>";
-            return;
-        }
+    const heading = document.createElement("h2");
+    heading.className = "results-title";
+    heading.textContent = "الحضانات المتاحة (" + results.length + ")";
+    places.appendChild(heading);
 
-        results.forEach(place => {
-            const card = document.createElement("div");
-            card.className = "place-card";
-
-            const name = document.createElement("h3");
-            name.textContent = place.place_name;
-
-            const locationText = document.createElement("p");
-            locationText.textContent = "📍 " + place.location;
-
-            const ageText = document.createElement("p");
-            ageText.textContent =
-                "👶 الأعمار المناسبة: من " +
-                place.min_age + " إلى " + place.max_age + " سنوات";
-
-            const careText = document.createElement("p");
-            careText.textContent = "نوع الرعاية: " + place.care_type;
-
-            const detailsButton = document.createElement("button");
-            detailsButton.textContent = "عرض التفاصيل";
-            detailsButton.onclick = function() {
-                window.location.href =
-                    "details%20(1).html?id=" + encodeURIComponent(place.place_id);
-            };
-
-            card.append(name, locationText, ageText, careText, detailsButton);
-            places.appendChild(card);
-        });
-
-    } catch (error) {
-        places.innerHTML =
-            "<h2>الحضانات المتاحة</h2><p>حدث خطأ أثناء البحث. تأكدي أن الخادم يعمل.</p>";
-        console.error(error);
+    if (results.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "لا توجد حضانات مطابقة لاختياراتك.";
+        places.appendChild(message);
+        return;
     }
+
+    const grid = document.createElement("div");
+    grid.className = "search-results";
+
+    results.forEach(nursery => {
+
+        const card = document.createElement("div");
+        card.className = "result-card";
+
+        const icon = document.createElement("div");
+        icon.className = "result-icon";
+        icon.textContent = "🧸";
+
+        const name = document.createElement("h3");
+        name.textContent = nursery.name;
+
+        const location = document.createElement("p");
+        location.textContent = "📍 " + nursery.place;
+
+        const type = document.createElement("p");
+        type.textContent = "🏫 " + nursery.type;
+
+        const button = document.createElement("a");
+        button.className = "result-button";
+        button.href = "details (1).html?id=" + nursery.id;
+        button.textContent = "عرض التفاصيل";
+
+        card.append(icon, name, location, type, button);
+
+        if (selectedAge && !nursery.ageKnown) {
+            const note = document.createElement("p");
+            note.textContent = "العمر يحتاج تأكيد";
+            note.style.color = "#777";
+            card.insertBefore(note, button);
+        }
+
+        grid.appendChild(card);
+    });
+
+    places.appendChild(grid);
+
+    const note = document.createElement("p");
+    note.className = "search-note";
+    note.textContent =
+        "يرجى التواصل مع المركز لتأكيد الأعمار وساعات العمل والتوافر قبل الحجز.";
+
+    places.appendChild(note);
 });
+
+// تحميل الحضانات من Oracle عند فتح الصفحة
+loadNurseries();
 </script>
-
 </body>
-
 </html>

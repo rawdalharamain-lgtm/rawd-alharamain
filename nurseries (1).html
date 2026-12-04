@@ -1,44 +1,102 @@
 <!DOCTYPE html>
-
 <html lang="ar" dir="rtl">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>الحضانات والرعاية - رَوض الحرمين</title>
 
     <link rel="stylesheet" href="style.css">
+<style>
+ .nurseries-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 15px;
+}
 
+.nursery-card {
+    background: white;
+    border-radius: 16px;
+    padding: 15px;
+    height: 230px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.nursery-icon {
+    font-size: 27px;
+    line-height: 1;
+}
+
+.nursery-card h2 {
+    color: #245b40;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.nursery-info {
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.details-button {
+    display: inline-block;
+    background: #245b40;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    margin-top: auto;
+}
+
+.details-button:hover {
+    background: #17442f;
+}
+
+@media (max-width: 900px) {
+    .nurseries-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .nurseries-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
+    <div class="logo">رَوض الحرمين</div>
 
-    <div class="logo">
-
-        رَوض الحرمين
-
-    </div>
-
-    <nav>
-
-        <a href="index.html">الرئيسية</a>
-
-        <a href="search.html">البحث عن الرعاية</a>
-
-        <a href="services.html">الخدمات</a>
-
-        <a href="map.html">تحديد الموقع</a>
-        <a href="contact.html">تواصل معنا</a>
-
-        <a href="rating.html">التقييم ⭐</a>
-
-    </nav>
-
+   <nav>
+    <a href="index (1).html">الرئيسية</a>
+    <a href="search (1).html">البحث عن الحضانات</a>
+     <a href="hotels.html">الفنادق</a>
+    <a href="volunteer (1).html">التطوع</a>
+    <a href="services (1).html">الخدمات</a>
+    <a href="map (1).html">الخريطة</a>
+    <a href="contact (1).html">تواصل معنا</a>
+    <a href="rating.html">⭐ التقييم</a>
+    <a href="login.html" class="login-btn">👤 تسجيل الدخول</a>
+</nav>
 </header>
 
 <main>
@@ -46,90 +104,118 @@
     <h1 class="page-title">الحضانات ومقدمو الرعاية</h1>
 
     <p class="page-description">
-
-        تعرّفي على خدمات رعاية الأطفال المتاحة بالقرب منك
-
-        واخترِي الخدمة المناسبة لعمر طفلك.
-
+        تعرّفي على مراكز رعاية الأطفال في مكة المكرمة،
+        واختاري الخدمة المناسبة لطفلك.
     </p>
 
-    <section class="nurseries-container">
-
-        <div class="nursery-card">
-
-            <div class="nursery-icon">👶</div>
-
-            <h2>رعاية الأطفال داخل الحرم</h2>
-
-            <p>
-
-                خدمة رعاية للأطفال أثناء أداء الوالدين مناسك الحج أو العمرة.
-
-            </p>
-
-            <p class="nursery-info">
-
-                📍 داخل الحرم
-
-            </p>
-
-            <p class="nursery-info">
-
-                👶 مناسبة للأطفال من  1-12 سنوات
-
-            </p>
-
-            <a href="details.html" class="details-button">
-
-                عرض التفاصيل
-
-            </a>
-
-        </div>
-
-        <div class="nursery-card">
-
-            <div class="nursery-icon">🧸</div>
-
-            <h2>رعاية الأطفال خارج الحرم</h2>
-
-            <p>
-
-                أماكن مخصصة لرعاية الأطفال بالقرب من مناطق السكن والخدمات.
-
-            </p>
-
-            <p class="nursery-info">
-
-                📍 خارج الحرم
-
-            </p>
-
-            <p class="nursery-info">
-
-                👶 مناسبة للأطفال من 1-12 سنوات
-
-            </p>
-
-            <a href="details.html" class="details-button">
-
-                عرض التفاصيل
-
-            </a>
-
-        </div>
-
-        
-    </section>
+    <section class="nurseries-container" id="nurseriesContainer"></section>
 
 </main>
 
 <footer>
-
     <p>© رَوض الحرمين - لخدمة الأسرة والطفل</p>
-
 </footer>
 
-</body>
+<script>
 
+
+
+const API_URL = "https://oracleapex.com/ords/rawdxx/nurseries/";
+
+const container = document.getElementById("nurseriesContainer");
+
+// عرض رسالة أثناء تحميل البيانات
+container.textContent = "⏳ جاري تحميل الحضانات...";
+
+// دالة إنشاء بطاقة الحضانة
+function createNurseryCard(nursery) {
+
+    const card = document.createElement("div");
+    card.className = "nursery-card";
+
+    const icon = document.createElement("div");
+    icon.className = "nursery-icon";
+    icon.textContent = "🧸";
+
+    const title = document.createElement("h2");
+    title.textContent = nursery.nursery_name || "اسم غير متوفر";
+
+    const type = document.createElement("p");
+    type.className = "nursery-info";
+    type.textContent =
+        "🏫 النوع: " + (nursery.provider_type || "غير محدد");
+
+    const location = document.createElement("p");
+    location.className = "nursery-info";
+    location.textContent =
+        "📍 الموقع: " + (nursery.location_name || "غير محدد");
+
+    const details = document.createElement("a");
+    details.href =
+        "details (1).html?id=" + nursery.nursery_id;
+
+    details.className = "details-button";
+    details.textContent = "عرض التفاصيل";
+
+    card.append(icon, title, type, location, details);
+
+    return card;
+}
+
+// جلب الحضانات من قاعدة البيانات
+async function loadNurseries() {
+
+    try {
+
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("تعذر الاتصال بقاعدة البيانات");
+        }
+
+        const data = await response.json();
+
+        const nurseries = data.items || [];
+
+        // ترتيب الحضانات حسب رقمها
+        nurseries.sort((a, b) =>
+            a.nursery_id - b.nursery_id
+        );
+
+        // إزالة رسالة التحميل
+        container.innerHTML = "";
+
+        if (nurseries.length === 0) {
+            container.textContent = "لا توجد حضانات متاحة حاليًا.";
+            return;
+        }
+
+        // إنشاء البطاقات
+        nurseries.forEach(nursery => {
+
+            const card = createNurseryCard(nursery);
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("خطأ في تحميل الحضانات:", error);
+
+        container.textContent =
+            "❌ تعذر تحميل الحضانات. يرجى المحاولة لاحقًا.";
+
+    }
+
+}
+
+// تشغيل الدالة عند فتح الصفحة
+loadNurseries();
+
+</script>
+
+
+
+</body>
 </html>

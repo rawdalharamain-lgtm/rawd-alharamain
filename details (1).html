@@ -1,144 +1,315 @@
 <!DOCTYPE html>
-
 <html lang="ar" dir="rtl">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>تفاصيل الخدمة - رَوض الحرمين</title>
-
+    <title>تفاصيل الحضانة - رَوض الحرمين</title>
     <link rel="stylesheet" href="style.css">
 
+    <style>
+        .nursery-status {
+            background-color: #f5f0e6;
+            border-right: 4px solid #719477;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.9;
+        }
+
+        .nursery-contact {
+            display: inline-block;
+            background-color: #719477;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 8px 5px;
+        }
+
+        .nursery-contact:hover {
+            background-color: #54765a;
+        }
+
+        .details-info p {
+            overflow-wrap: anywhere;
+        }
+
+        .details-info a {
+            color: #245b40;
+            text-decoration: underline;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
-
     <div class="logo">رَوض الحرمين</div>
 
-    <nav>
-
-        <a href="index.html">الرئيسية</a>
-
-        <a href="search.html">البحث عن الرعاية</a>
-
-        <a href="services.html">الخدمات</a>
-
-        <a href="map.html">الخريطة</a>
-
-        <a href="about.html">عن المشروع</a>
-
-        <a href="contact.html">تواصل معنا</a>
-
-        <a href="rating.html">التقييم ⭐</a>
-    </nav>
-
+  <nav>
+    <a href="index (1).html">الرئيسية</a>
+    <a href="search (1).html">البحث عن الحضانات</a>
+    <a href="hotels.html">الفنادق</a>
+    <a href="volunteer (1).html">التطوع</a>
+    <a href="services (1).html">الخدمات</a>
+    <a href="map (1).html">الخريطة</a>
+    <a href="contact (1).html">تواصل معنا</a>
+    <a href="rating.html">⭐ التقييم</a>
+    <a href="login.html" class="login-btn">👤 تسجيل الدخول</a>
+</nav>
 </header>
 
 <main class="details-page">
 
     <section class="details-header">
-
-        <h1>تفاصيل خدمة رعاية الأطفال</h1>
-
-        <p>
-
-            تعرّفي على تفاصيل الخدمة والمعلومات التي تحتاجها الأسرة
-
-            أثناء أداء مناسك الحج أو العمرة.
-
-        </p>
-
+        <h1>تفاصيل الحضانة</h1>
+        <p>تعرّفي على معلومات الحضانة والخدمات المقدمة للأطفال.</p>
     </section>
 
-    <section class="details-card">
+    <section class="details-card" id="detailsCard">
 
-        <h2>🧸 رعاية الأطفال</h2>
+        <h2 id="nurseryName">🧸 جاري تحميل المعلومات...</h2>
 
-        <p>
-
-            يوفر رَوض الحرمين معلومات عن خدمات رعاية الأطفال القريبة
-
-            من الحرمين الشريفين، لمساعدة الأمهات والأسر على الوصول
-
-            إلى الخدمة المناسبة بسهولة.
-
-        </p>
+        <p id="nurseryDescription"></p>
 
         <div class="details-info">
 
             <div>
+                <strong>🏫 نوع الجهة</strong>
+                <p id="nurseryType"></p>
+            </div>
 
+            <div>
                 <strong>📍 الموقع</strong>
-
-                <p>بالقرب من الحرم</p>
-
+                <p id="nurseryLocation"></p>
             </div>
 
             <div>
-
                 <strong>👶 الفئة العمرية</strong>
-
-                <p>حسب الخدمة المتاحة</p>
-
+                <p id="nurseryAge"></p>
             </div>
 
             <div>
-
-                <strong>🕐 أوقات الخدمة</strong>
-
-                <p>تختلف حسب مقدم الخدمة</p>
-
+                <strong>🕒 أوقات العمل</strong>
+                <p id="nurseryHours"></p>
             </div>
 
             <div>
+                <strong>💰 الرسوم</strong>
+                <p id="nurseryPrice"></p>
+            </div>
 
-                <strong>💰 نوع الخدمة</strong>
+            <div>
+                <strong>📞 رقم التواصل</strong>
+                <p id="nurseryPhone"></p>
+            </div>
 
-                <p>مجانية أو مدفوعة حسب الجهة</p>
-
+            <div>
+                <strong>✉️ البريد الإلكتروني</strong>
+                <p id="nurseryEmail"></p>
             </div>
 
         </div>
 
-        <h3>الخدمات المتوفرة</h3>
-
-        <ul>
-
-            <li>رعاية الأطفال</li>
-
-            <li>غرف الرضاعة</li>
-
-            <li>غرف تغيير الحفاضات</li>
-
-            <li>أماكن مناسبة للأطفال</li>
-
-            <li>خدمات الطعام والشراب المناسبة للأطفال</li>
-
-        </ul>
+        <div class="nursery-status">
+            <strong>ℹ️ معلومات مهمة</strong>
+            <p id="nurseryStatus"></p>
+        </div>
 
         <div class="details-buttons">
+            <a href="nurseries (1).html" class="btn">
+                العودة إلى الحضانات
+            </a>
 
-            <a href="map.html" class="btn">عرض الموقع على الخريطة</a>
-
-            <a href="search.html" class="btn">البحث عن خدمة أخرى</a>
-
+            <a id="nurseryMapButton" href="map (1).html" class="btn">
+    عرض الخريطة
+</a>
         </div>
+
+        <div id="contactContainer" class="contact-buttons"></div>
 
     </section>
 
 </main>
 
 <footer>
-
     <p>رَوض الحرمين © 2026</p>
-
 </footer>
 
-</body>
+<script>
+const API_URL = "https://oracleapex.com/ords/rawdxx/nurseries/";
 
+const params = new URLSearchParams(window.location.search);
+const nurseryId = Number(params.get("id"));
+
+const defaultText = "يُرجى الاستفسار من المركز";
+
+const bookingURL =
+    "https://eservices.alharamain.gov.sa/esrv/requestDayCares";
+
+function setText(id, value, fallback = defaultText) {
+    document.getElementById(id).textContent = value || fallback;
+}
+
+function addContactButton(text, href) {
+    const button = document.createElement("a");
+
+    button.href = href;
+    button.className = "nursery-contact";
+    button.textContent = text;
+
+    if (href.startsWith("https://")) {
+        button.target = "_blank";
+        button.rel = "noopener noreferrer";
+    }
+
+    document.getElementById("contactContainer").appendChild(button);
+}
+
+function showNursery(nursery) { 
+    const mapButton = document.getElementById("nurseryMapButton");
+
+if (mapButton) {
+    mapButton.href = "map (1).html?id=" + nursery.nursery_id;
+}
+
+    setText("nurseryName", "🧸 " + nursery.nursery_name);
+    setText("nurseryDescription", nursery.description, "");
+    setText("nurseryType", nursery.provider_type);
+    setText("nurseryLocation", nursery.location_name);
+    setText("nurseryAge", nursery.age_range);
+    setText("nurseryHours", nursery.service_hours);
+    setText("nurseryPrice", nursery.service_fee_type);
+    setText("nurseryStatus", nursery.status_note);
+
+    const phoneContainer = document.getElementById("nurseryPhone");
+    const emailContainer = document.getElementById("nurseryEmail");
+    const contactContainer = document.getElementById("contactContainer");
+
+    phoneContainer.innerHTML = "";
+    emailContainer.innerHTML = "";
+    contactContainer.innerHTML = "";
+
+    // أرقام التواصل
+    if (nursery.phone_number) {
+
+        const phoneNumbers = nursery.phone_number
+            .split(/\s*-\s*/)
+            .map(phone => phone.trim())
+            .filter(Boolean);
+
+        phoneNumbers.forEach(phone => {
+
+            const phoneLink = document.createElement("a");
+            phoneLink.href = "tel:" + phone;
+            phoneLink.textContent = phone;
+
+            phoneContainer.appendChild(phoneLink);
+            phoneContainer.appendChild(document.createElement("br"));
+
+            addContactButton("📞 اتصال: " + phone, "tel:" + phone);
+        });
+
+    } else {
+        phoneContainer.parentElement.style.display = "none";
+    }
+
+   
+    if (nursery.email) {
+
+        const emailLink = document.createElement("a");
+        emailLink.href = "mailto:" + nursery.email;
+        emailLink.textContent = nursery.email;
+
+        emailContainer.appendChild(emailLink);
+
+        addContactButton(
+            "✉️ مراسلة المركز",
+            "mailto:" + nursery.email
+        );
+
+    } else {
+        emailContainer.parentElement.style.display = "none";
+    }
+
+    
+    if (Number(nursery.nursery_id) === 1) {
+        addContactButton(
+            "📋 الحجز المسبق للأطفال",
+            bookingURL
+        );
+    }
+
+ 
+}
+
+function showError(message) {
+    document.getElementById("detailsCard").innerHTML = "";
+
+    const title = document.createElement("h2");
+    title.textContent = message;
+
+    const backButton = document.createElement("a");
+    backButton.href = "nurseries (1).html";
+    backButton.className = "btn";
+    backButton.textContent = "العودة إلى الحضانات";
+
+    document.getElementById("detailsCard").append(title, backButton);
+}
+
+async function loadNurseryDetails() {
+
+    if (!Number.isInteger(nurseryId) || nurseryId <= 0) {
+        showError("لم يتم تحديد حضانة صحيحة.");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(API_URL + nurseryId);
+
+        if (response.status === 404) {
+            showError("لم يتم العثور على الحضانة.");
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        // بعض إعدادات REST تُرجع السجل مباشرة،
+        // وبعضها تُرجعه داخل items.
+        const nursery = data.nursery_id
+            ? data
+            : data.items?.[0];
+
+        if (!nursery) {
+            showError("لم يتم العثور على بيانات الحضانة.");
+            return;
+        }
+
+        showNursery(nursery);
+
+    } catch (error) {
+
+        console.error("خطأ في تحميل تفاصيل الحضانة:", error);
+
+        showError("تعذر تحميل تفاصيل الحضانة. يرجى المحاولة لاحقًا.");
+    }
+}
+
+loadNurseryDetails();
+</script>
+
+</body>
 </html>
